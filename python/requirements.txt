@@ -1,0 +1,16 @@
+# Python packages for the deep competitors (ModernNCA, ProtoNAM, KAN), called from R via reticulate.
+# Tested with Python 3.13 and the versions below (lower bounds, newer releases should work).
+# setup_python_competitors() in R/python_env.R installs these into the "cccd-competitors" virtualenv;
+# alternatively: pip install -r python/requirements.txt
+# The authors' code for ModernNCA (TALENT) and ProtoNAM is not on PyPI: setup_python_competitors()
+# clones both repositories into python/repos/ (git needed).
+torch>=2.2
+pykan>=0.2.8
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+sympy>=1.11
+matplotlib>=3.6
+seaborn>=0.13
+tqdm>=4.66
+pyyaml>=6.0

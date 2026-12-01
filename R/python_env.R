@@ -9,13 +9,12 @@ python_repos <- c(
   ProtoNAM = "https://github.com/Teddy-XiongGZ/ProtoNAM.git"
 )
 
-# Run once per machine: virtualenv with PyTorch + pykan, and clones of the authors' code.
+# Run once per machine: virtualenv with the packages in python/requirements.txt (PyTorch, pykan, ...)
+# and clones of the authors' code. python = path to a Python 3 executable if not found automatically.
 setup_python_competitors <- function(envname = python_envname, repos_dir = "python/repos",
                                      python = NULL) {
-  pkgs <- c("numpy", "pandas", "scikit-learn", "torch", "pykan", "sympy", "matplotlib",
-            "seaborn", "tqdm", "pyyaml")
   if (!reticulate::virtualenv_exists(envname)) reticulate::virtualenv_create(envname, python = python)
-  reticulate::virtualenv_install(envname, packages = pkgs)
+  reticulate::virtualenv_install(envname, requirements = normalizePath("python/requirements.txt"))
   dir.create(repos_dir, recursive = TRUE, showWarnings = FALSE)
   for (nm in names(python_repos)) {
     dest <- file.path(repos_dir, nm)
