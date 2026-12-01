@@ -31,8 +31,7 @@ max_lr_bacc <- 0.95                    # drop data sets that plain logistic regr
 min_ir      <- 1.5                     # drop (nearly) balanced data sets
 
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-RNGkind("L'Ecuyer-CMRG")
-set.seed(seed)
+seed_rng(seed)   # every fold assignment and every fit is also seeded explicitly (R/cv.R)
 
 # ---- Data sets and screening ------------------------------------------------------------
 sets <- load_benchmark("data/datasets_binary.rds")

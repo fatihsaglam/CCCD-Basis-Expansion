@@ -1,11 +1,17 @@
 # Stratified repeated k-fold cross-validation folds and the logistic-regression screening of data sets.
 
+# Seed with an explicit generator, so folds and fits are identical whatever RNG kind the session
+# (or a forked / socket worker) happens to use.
+seed_rng <- function(seed) {
+  set.seed(seed, kind = "Mersenne-Twister", normal.kind = "Inversion", sample.kind = "Rejection")
+}
+
 # Fold ids (rows = observations, columns = repeats). The number of folds is reduced to the minority
 # size when the minority class has fewer than k observations, so every test fold contains it.
 make_folds <- function(y, k = 5, repeats = 3, seed = 1) {
   y <- factor(y)
   k_eff <- max(2, min(k, min(table(y))))
-  set.seed(seed)
+  seed_rng(seed)
   sapply(seq_len(repeats), function(r) {
     f <- integer(length(y))
     for (cl in levels(y)) {

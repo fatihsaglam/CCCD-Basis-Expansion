@@ -18,8 +18,10 @@ run_dataset_method <- function(dataset, set, method, k, repeats, seed, out_dir, 
   log <- list()
   for (r in seq_len(repeats)) for (f in sort(unique(folds[, r]))) {
     te <- folds[, r] == f
+    fit_seed <- dataset_seed(dataset, seed) + 100 * r + f
+    seed_rng(fit_seed)   # methods drawing random numbers (e.g. RW-CCCD) are reproducible per fit
     res <- run_method(method, set$x[!te, , drop = FALSE], set$y[!te], set$x[te, , drop = FALSE],
-                      set$minority, seed = dataset_seed(dataset, seed) + 100 * r + f)
+                      set$minority, seed = fit_seed)
     prob[te, r] <- res$prob
     log[[length(log) + 1]] <- data.frame(rep = r, fold = f, seconds = res$seconds,
                                          size = res$size, error = res$error)
@@ -35,11 +37,22 @@ run_dataset_method <- function(dataset, set, method, k, repeats, seed, out_dir, 
   invisible(file)
 }
 
-# Run a set of methods on a set of data sets. R methods are parallelised over data sets with forked
-# workers (Unix only); Python methods (reticulate) always run serially in this process, after the
-# R methods, because a forked child cannot use the embedded Python safely.
+# Set up a PSOCK worker: project root as working directory, packages and project functions.
+worker_init <- function(root) {
+  setwd(root)
+  suppressPackageStartupMessages({ library(rcccd); library(earth); library(polspline) })
+  for (f in list.files("R", pattern = "\\.R$", full.names = TRUE)) source(f)
+  TRUE
+}
+
+# Run a set of methods on a set of data sets. R methods are parallelised over data sets: forked
+# workers on macOS/Linux ("fork"), a PSOCK cluster on Windows ("psock"); backend = "auto" picks by
+# platform. Python methods (reticulate) always run serially in this process, because the embedded
+# Python cannot be shared with forked or socket workers.
 run_experiment <- function(sets, methods, k = 5, repeats = 3, seed = 2026, out_dir = "results",
-                           n_cores = 1, big_n = 5000) {
+                           n_cores = 1, big_n = 5000, backend = c("auto", "fork", "psock")) {
+  backend <- match.arg(backend)
+  if (backend == "auto") backend <- if (.Platform$OS.type == "unix") "fork" else "psock"
   r_methods <- setdiff(methods, python_methods)
   py_methods <- intersect(methods, python_methods)
   todo <- function(ds, ms) ms[!file.exists(vapply(ms, function(m) prediction_file(out_dir, ds, m), ""))]
@@ -52,12 +65,28 @@ run_experiment <- function(sets, methods, k = 5, repeats = 3, seed = 2026, out_d
   n_obs <- vapply(sets, function(s) nrow(s$x), numeric(1))
   small <- names(sets)[n_obs <= big_n]
   large <- names(sets)[order(n_obs)][sort(n_obs) > big_n]   # one at a time (memory), smallest first
+  small_todo <- small[vapply(small, function(ds) length(todo(ds, r_methods)) > 0, logical(1))]
+
   # Order: small data sets (R in parallel, then Python), then large ones (R, then Python), so the
   # quick part of the comparison is complete before the slow data sets start.
-  if (length(r_methods) && length(small)) {
-    if (n_cores > 1 && .Platform$OS.type == "unix") {
-      parallel::mclapply(small, run_r, mc.cores = n_cores, mc.preschedule = FALSE)
-    } else lapply(small, run_r)
+  if (length(r_methods) && length(small_todo)) {
+    if (n_cores > 1 && backend == "fork") {
+      parallel::mclapply(small_todo, run_r, mc.cores = n_cores, mc.preschedule = FALSE)
+    } else if (n_cores > 1 && backend == "psock") {
+      cl <- parallel::makeCluster(min(n_cores, length(small_todo)), outfile = "")
+      on.exit(parallel::stopCluster(cl), add = TRUE)
+      parallel::clusterCall(cl, worker_init, normalizePath("."))
+      job <- list(sets = sets[small_todo], methods = r_methods, k = k, repeats = repeats,
+                  seed = seed, out_dir = out_dir)
+      parallel::clusterExport(cl, "job", envir = environment())
+      worker <- function(ds) {
+        for (m in job$methods) run_dataset_method(ds, job$sets[[ds]], m, job$k, job$repeats,
+                                                  job$seed, job$out_dir)
+        ds
+      }
+      environment(worker) <- globalenv()   # do not ship this function's environment to the workers
+      parallel::parLapplyLB(cl, small_todo, worker)
+    } else lapply(small_todo, run_r)
   }
   run_py(small)
   for (ds in large) { if (length(r_methods)) run_r(ds); run_py(ds) }

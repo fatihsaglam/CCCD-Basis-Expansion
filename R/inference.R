@@ -66,7 +66,7 @@ MASS_ginv <- function(A) {
 }
 
 stratified_split <- function(y, frac_a = 0.5, seed = 1) {
-  set.seed(seed)
+  seed_rng(seed)
   a <- unlist(lapply(split(seq_along(y), y), function(i) i[sample.int(length(i), round(frac_a * length(i)))]))
   sort(a)
 }
