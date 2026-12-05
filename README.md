@@ -56,3 +56,8 @@ Tables and figures are written to `submissions/Journal of Machine Learning Resea
 
 Seeds are set everywhere; parallel runs use the L'Ecuyer-CMRG generator, so results do not depend on
 the number of workers.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). The data sets in
+`data/datasets_binary.rds` come from the sources listed above and keep their original terms of use.
