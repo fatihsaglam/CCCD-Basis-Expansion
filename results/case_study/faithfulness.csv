@@ -1,0 +1,3 @@
+"dataset","n_b","n_in_support","terms","terms_against_own_class","top_differs_from_nearest","top_differs_from_most_active","top_against_own_class","most_active_against_own_class"
+"SAheart",231,230,3,0,0.791304347826087,0.460869565217391,0,0
+"pulsar_stars",8948,8948,39,19,0.9590970049173,0.905789003129191,0.0302860974519446,0.51911041573536

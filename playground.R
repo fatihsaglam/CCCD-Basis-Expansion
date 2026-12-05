@@ -99,12 +99,52 @@ p_inf <- wrap_plots(lapply(seq_along(infs), function(i) {
   tab <- infs[[i]]$table; k <- tab$kind %in% c("rbf", "inner")
   plot_split_inference(infs[[i]], x, y, or_limit = 1e4,
                        title = sprintf("(%s) %s: %d of %d terms significant", letters[i], inf_cfg[[i]][3],
-                                       sum(tab$p_lrt_adj[k] < 0.05, na.rm = TRUE), sum(k)))
+                                       sum(tab$p_adj[k] < 0.05, na.rm = TRUE), sum(k)))
 }), ncol = 1, guides = "collect") +
   plot_annotation(
     title = "Banana: split-sample inference (balls and selection on half A, Firth refit on half B)",
     subtitle = paste("Colour: odds ratio at the ball centre, exp(beta) on half B (log scale, capped at 1e4).",
-                     "Solid: Holm-adjusted LRT p < 0.05. Black line: p = 0.5 of the half-B model.",
+                     "Solid: Holm-adjusted p < 0.05 (sandwich HC3 Wald). Black line: p = 0.5 of the half-B model.",
                      "Outer-hinge terms are not drawn.", sep = "\n"))
 print(p_inf)
 ggsave("figures/banana_split_inference.png", p_inf, width = 9, height = 17, dpi = 150, bg = "white")
+
+# ---- Property checks (theory notes P2-P5; submissions/Journal of Machine Learning Research/manuscript/theory_notes.md) ----
+sets <- load_benchmark("data/datasets_binary.rds"); s <- sets[["yeast2"]]; X <- as.matrix(s$x); y01 <- as_y01(s$y, s$minority)
+## P1/P2: far-field prediction equals plogis(beta0) for RBF and inner-hinge models
+for (b in c("rbf","hinge")) { set.seed(1); f <- cccd_basis_fit(X, s$y, "pcccd", b, minority = s$minority)
+  far <- matrix(colMeans(X) + 1e3 * apply(X, 2, sd), 1); colnames(far) <- colnames(X)
+  kinds <- table(f$terms$kind)
+  cat(sprintf("P2 %-5s: p(far)=%.6f plogis(b0)=%.6f | term kinds: %s\n", b, predict(f, far), plogis(f$coef[1]), paste(names(kinds), kinds, collapse=" "))) }
+## P3: pure P-CCCD ball, inner hinge vs RBF, coefficient as ridge -> 0
+st <- standardize_fit(X); Z <- standardize_apply(X, st); balls <- get_cccd_balls(Z, s$y, "pcccd")
+k <- which(balls$class == s$minority)[which.max(balls$radii[balls$class == s$minority])]
+rho <- sqrt(colSums((t(Z) - balls$centers[k, ])^2)) / balls$radii[k]
+cat("P3 min rho over majority points:", min(rho[y01 == 0]), " minority points inside:", sum(rho[y01==1] < 1), "\n")
+for (lam in 10^c(-2,-4,-6,-8,-10)) {
+  bh <- fit_logistic_ridge(cbind(1, pmax(1 - rho, 0)), y01, lam, maxit = 500)$coef[2]
+  br <- fit_logistic_ridge(cbind(1, exp(-rho^2/2)), y01, lam, maxit = 500)$coef[2]
+  cat(sprintf("   lambda=%.0e  hinge coef=%9.2f  rbf coef=%7.3f\n", lam, bh, br)) }
+## P4: Gaussian case: score statistic ranking equals RSS-reduction ranking
+set.seed(2); n <- 200; Xc <- cbind(1, matrix(rnorm(n*2), n)); Bc <- matrix(rnorm(n*30), n); yy <- rnorm(n)
+b <- qr.solve(Xc, yy); r <- yy - Xc %*% b
+Bt <- Bc - Xc %*% qr.solve(Xc, Bc); S <- colSums(Bt * c(r))^2 / colSums(Bt^2)
+dRSS <- sapply(1:30, function(j) sum(r^2) - sum(lm.fit(cbind(Xc, Bc[, j]), yy)$residuals^2))
+cat("P4 max |S - dRSS|:", max(abs(S - dRSS)), " same ranking:", identical(order(S), order(dRSS)), "\n")
+## P5: invariance to per-variable affine maps (incl. sign flip)
+a <- runif(ncol(X), 0.1, 10) * sample(c(-1, 1), ncol(X), TRUE); bsh <- rnorm(ncol(X), 0, 100)
+X2 <- sweep(sweep(X, 2, a, "*"), 2, bsh, "+")
+set.seed(1); f1 <- cccd_basis_fit(X, s$y, "pcccd", "rbf", minority = s$minority)
+set.seed(1); f2 <- cccd_basis_fit(X2, s$y, "pcccd", "rbf", minority = s$minority)
+cat("P5 max |p1 - p2|:", max(abs(predict(f1, X) - predict(f2, X2))), "\n")
+
+# ---- Proposition "Radii of pure balls": rate n0^(-1/p) and the exponential bound ----
+set.seed(1)
+for (p in c(2, 4)) for (n0 in c(250, 1000, 4000, 16000)) {
+  r <- replicate(2000, sqrt(min(rowSums(matrix(rnorm(n0 * p), n0, p)^2))))
+  Vp <- pi^(p/2) / gamma(p/2 + 1)
+  # bound at confidence 1 - delta, delta = 0.1: t solves t = (log(1/delta) / (c(t) Vp n0))^(1/p), c(t) = min density on B(0,t)
+  f <- function(t) t - (log(10) / ((2*pi)^(-p/2) * exp(-t^2/2) * Vp * n0))^(1/p)
+  tb <- uniroot(f, c(1e-3, 3))$root
+  cat(sprintf("p=%d n0=%5d  P(r > bound) = %.3f (must be <= 0.10)  bound=%.3f  90%% quantile of r=%.3f\n", p, n0, mean(r > tb), tb, quantile(r, .9)))
+}

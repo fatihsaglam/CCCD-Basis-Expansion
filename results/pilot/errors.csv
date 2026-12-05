@@ -1,0 +1,3 @@
+"dataset","method","rep","fold","seconds","error"
+"ecoli_0_1_3_7_vs_2_6","kan",1,3,0.457235097885132,"UnboundLocalError: cannot access local variable 'coef' where it is not associated with a value
+Run `reticulate::py_last_error()` for details."

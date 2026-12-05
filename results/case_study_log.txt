@@ -1,0 +1,114 @@
+Split-sample inference | balls: pcccd | basis: rbf | refit on B: firth | n_A = 231, n_B = 231
+Terms selected on A: 3 (not estimable on B: 0) | test: lrt | holm-adjusted p < 0.05 on B: 3
+Minority probability far from all balls (baseline): 0.477 | prob_centre: at each ball centre
+Support (max psi >= 0.05): 1 of 231 part-B points outside; P(outside) <= 0.0204 (95% upper bound)
+Classifier fitted on A, evaluated on B: balanced error 0.392 (upper 95% bound 0.481) | error 0.325 (bound 0.379)
+         term ball_class radius_std  beta       OR prob_centre prob_centre_lo
+ rbf_b16_cneg   majority       3.48 -6.40  0.00166       0.003       0.000324
+ rbf_b63_cpos   minority       2.65  2.68 14.60000       0.828       0.524000
+ rbf_b64_cpos   minority       2.60  2.57 13.00000       0.606       0.271000
+ prob_centre_hi    p_adj
+         0.0271 7.11e-06
+         0.9540 7.73e-03
+         0.8640 1.33e-02
+Split-sample inference | balls: pcccd | basis: rbf | refit on B: firth | n_A = 8950, n_B = 8948
+Terms selected on A: 39 (not estimable on B: 0) | test: lrt | holm-adjusted p < 0.05 on B: 9
+Minority probability far from all balls (baseline): 1.52e-07 | prob_centre: at each ball centre
+Support (max psi >= 0.05): 0 of 8948 part-B points outside; P(outside) <= 0.000335 (95% upper bound)
+Classifier fitted on A, evaluated on B: balanced error 0.092 (upper 95% bound 0.107) | error 0.021 (bound 0.024)
+          term ball_class radius_std     beta       OR prob_centre
+ rbf_b186_cneg   majority      0.293 -95.9000 2.20e-42    2.90e-42
+ rbf_b253_cpos   minority      7.780  33.3000 3.04e+14    1.00e+00
+ rbf_b388_cpos   minority      0.348  18.5000 1.05e+08    2.52e-02
+  rbf_b97_cneg   majority      4.090   9.3100 1.11e+04    7.54e-02
+  rbf_b29_cneg   majority      5.070   8.7000 5.98e+03    8.02e-03
+ rbf_b278_cpos   minority      0.645   8.1200 3.37e+03    9.98e-01
+ rbf_b263_cpos   minority      1.380   7.4300 1.69e+03    9.97e-01
+ rbf_b211_cneg   majority      2.200   7.1900 1.33e+03    9.95e-01
+ rbf_b121_cneg   majority      0.663  -7.0300 8.88e-04    1.24e-03
+ rbf_b277_cpos   minority      1.860   6.0400 4.19e+02    9.82e-01
+  rbf_b90_cneg   majority      0.520   5.7800 3.22e+02    1.18e-01
+  rbf_b23_cneg   majority      0.924  -5.5700 3.79e-03    5.68e-04
+ rbf_b139_cneg   majority      0.507  -5.3300 4.84e-03    1.41e-04
+ rbf_b262_cpos   minority      0.816   4.9200 1.38e+02    9.96e-01
+ rbf_b275_cpos   minority      0.646   4.8900 1.33e+02    9.98e-01
+ rbf_b149_cneg   majority      0.377   3.8600 4.74e+01    2.01e-01
+ rbf_b274_cpos   minority      1.800   3.8400 4.64e+01    9.69e-01
+ rbf_b161_cneg   majority      0.446   3.8300 4.62e+01    5.64e-02
+ rbf_b355_cpos   minority      0.198   3.4900 3.28e+01    6.31e-02
+  rbf_b12_cneg   majority      1.220  -2.5100 8.14e-02    6.20e-04
+ rbf_b279_cpos   minority      0.715   2.3100 1.01e+01    8.37e-01
+ rbf_b102_cneg   majority      0.449   2.0800 8.01e+00    9.81e-02
+ rbf_b289_cpos   minority      0.885   1.9700 7.17e+00    5.67e-01
+  rbf_b86_cneg   majority      0.530   1.8300 6.22e+00    3.66e-01
+ rbf_b128_cneg   majority      0.524   1.7900 6.00e+00    3.26e-02
+ rbf_b189_cneg   majority      0.293   1.5100 4.52e+00    3.01e-02
+ rbf_b173_cneg   majority      0.738   1.4300 4.17e+00    3.82e-01
+ rbf_b158_cneg   majority      1.040   1.3400 3.82e+00    6.49e-03
+ rbf_b176_cneg   majority      0.242   1.2500 3.48e+00    3.11e-02
+ rbf_b202_cneg   majority      1.130   1.2500 3.47e+00    9.48e-01
+  rbf_b31_cneg   majority      1.610   1.0500 2.86e+00    3.35e-02
+ rbf_b293_cpos   minority      0.497   0.9500 2.58e+00    8.22e-01
+ rbf_b185_cneg   majority      0.299  -0.8300 4.36e-01    2.99e-03
+  rbf_b50_cneg   majority      0.553  -0.6780 5.08e-01    1.21e-02
+ rbf_b409_cpos   minority      1.340   0.5900 1.80e+00    1.17e-01
+ rbf_b273_cpos   minority      0.957  -0.5670 5.67e-01    9.87e-01
+  rbf_b72_cneg   majority      0.536   0.4360 1.55e+00    1.24e-02
+ rbf_b164_cneg   majority      0.296   0.2250 1.25e+00    2.03e-02
+  rbf_b55_cneg   majority      0.467   0.0517 1.05e+00    2.78e-03
+ prob_centre_lo prob_centre_hi    p_adj
+       1.70e-93        1.00000 1.00e+00
+       1.00e+00        1.00000 3.52e-36
+       3.46e-07        0.99900 1.00e+00
+       1.25e-02        0.34400 9.53e-04
+       1.19e-03        0.05200 3.36e-03
+       9.71e-01        1.00000 5.21e-04
+       9.70e-01        1.00000 5.02e-08
+       9.42e-01        1.00000 1.24e-05
+       2.35e-05        0.06130 5.50e-01
+       8.62e-01        0.99800 1.20e-03
+       2.02e-02        0.46600 4.59e-03
+       1.02e-04        0.00317 1.49e-03
+       6.67e-08        0.22900 1.00e+00
+       9.36e-01        1.00000 3.44e-01
+       9.47e-01        1.00000 1.00e+00
+       1.82e-02        0.77300 8.96e-01
+       8.50e-01        0.99400 1.24e-01
+       5.63e-04        0.86400 1.00e+00
+       4.23e-04        0.91500 1.00e+00
+       5.62e-05        0.00681 1.00e+00
+       4.72e-01        0.96700 1.00e+00
+       1.18e-02        0.49800 1.00e+00
+       1.63e-01        0.89800 1.00e+00
+       1.25e-01        0.69900 1.00e+00
+       2.87e-04        0.79800 1.00e+00
+       2.66e-04        0.78300 1.00e+00
+       7.26e-02        0.83000 1.00e+00
+       2.98e-05        0.58900 1.00e+00
+       2.28e-04        0.81900 1.00e+00
+       4.54e-01        0.99800 1.00e+00
+       6.83e-03        0.14800 1.00e+00
+       4.59e-01        0.96200 1.00e+00
+       8.75e-07        0.91200 1.00e+00
+       1.70e-03        0.08070 1.00e+00
+       6.04e-04        0.96700 1.00e+00
+       8.52e-02        1.00000 1.00e+00
+       8.21e-04        0.16000 1.00e+00
+       7.29e-04        0.37000 1.00e+00
+       1.81e-04        0.04100 1.00e+00
+                  dataset source min_eff_a     n p n_minority n_candidates
+SAheart           SAheart  pcccd        10   462 9        160          109
+pulsar_stars pulsar_stars  pcccd        10 17898 8       1639          418
+             n_excluded_a  n_a  n_b selected not_estimable significant
+SAheart                63  231  231        3             0           3
+pulsar_stars          195 8950 8948       39             0           9
+             significant_minority_balls median_radius_sd  intercept_b
+SAheart                               2        2.6475650  -0.09154502
+pulsar_stars                          4        0.6458617 -15.69792820
+                    p_far support_n_outside support_upper95 heldout_ber
+SAheart      4.771297e-01                 1    0.0203705412  0.39234272
+pulsar_stars 1.522216e-07                 0    0.0003347375  0.09183945
+             heldout_ber_upper95
+SAheart                0.4807292
+pulsar_stars           0.1067460
+Done.

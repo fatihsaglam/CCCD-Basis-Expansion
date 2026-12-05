@@ -1,0 +1,114 @@
+﻿                          dataset     method
+1                        car_good     rwcccd
+2                        car_good rwcccd_bal
+3                       car_vgood     rwcccd
+4                       car_vgood rwcccd_bal
+5                cleveland_0_vs_4 rwcccd_bal
+6                         flare_F     rwcccd
+7                           khan2     rwcccd
+8                           khan2 rwcccd_bal
+9  led7digit_0_2_4_5_6_7_8_9_vs_1     rwcccd
+10                   poker_9_vs_7 rwcccd_bal
+11               segmentationData     rwcccd
+12               segmentationData rwcccd_bal
+13                          zoo_3 rwcccd_bal
+ [1] TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE
+ [1] TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE TRUE
+starting worker pid=3584 on localhost:11744 at 01:03:54.126
+starting worker pid=47296 on localhost:11744 at 01:03:54.138
+starting worker pid=58416 on localhost:11744 at 01:03:54.153
+starting worker pid=57532 on localhost:11744 at 01:03:54.164
+starting worker pid=23608 on localhost:11744 at 01:03:54.166
+starting worker pid=35504 on localhost:11744 at 01:03:54.168
+starting worker pid=63176 on localhost:11744 at 01:03:54.175
+starting worker pid=55964 on localhost:11744 at 01:03:54.183
+starting worker pid=53688 on localhost:11744 at 01:03:54.191
+starting worker pid=33748 on localhost:11744 at 01:03:54.192
+starting worker pid=62336 on localhost:11744 at 01:03:54.197
+starting worker pid=42772 on localhost:11744 at 01:03:54.207
+starting worker pid=22792 on localhost:11744 at 01:03:54.207
+[[1]]
+[1] TRUE
+
+[[2]]
+[1] TRUE
+
+[[3]]
+[1] TRUE
+
+[[4]]
+[1] TRUE
+
+[[5]]
+[1] TRUE
+
+[[6]]
+[1] TRUE
+
+[[7]]
+[1] TRUE
+
+[[8]]
+[1] TRUE
+
+[[9]]
+[1] TRUE
+
+[[10]]
+[1] TRUE
+
+[[11]]
+[1] TRUE
+
+[[12]]
+[1] TRUE
+
+[[13]]
+[1] TRUE
+
+Rscript.exe : [01:03:54] zoo_3                        rwcccd_bal         0.1s  errors: 0 | 2132/2144 jobs  99.4% | size
+-weighted (n*p)  98.9%
+At line:1 char:403
++ ... -Expansion; & $r run_rwcccd_fix.R *> results\rwcccd_fix_log.txt; Get- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([01:03:54] zoo_...ed (n*p)  98.9%:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[01:03:54] cleveland_0_vs_4             rwcccd_bal         0.1s  errors: 0 | 2135/2144 jobs  99.6% | size-weighted (n*p
+)  99.0%
+[01:03:54] khan2                        rwcccd_bal         0.1s  errors: 0 | 2135/2144 jobs  99.6% | size-weighted (n*p
+)  99.0%
+[01:03:54] khan2                        rwcccd             0.1s  errors: 0 | 2135/2144 jobs  99.6% | size-weighted (n*p
+)  99.0%
+[01:03:54] poker_9_vs_7                 rwcccd_bal         0.1s  errors: 0 | 2135/2144 jobs  99.6% | size-weighted (n*p
+)  99.0%
+[01:03:55] led7digit_0_2_4_5_6_7_8_9_vs_1 rwcccd             0.4s  errors: 0 | 2136/2144 jobs  99.6% | size-weighted (n
+*p)  99.0%
+[01:03:59] flare_F                      rwcccd             5.1s  errors: 0 | 2137/2144 jobs  99.7% | size-weighted (n*p
+)  99.0%
+[01:04:13] car_good                     rwcccd_bal        18.8s  errors: 0 | 2138/2144 jobs  99.7% | size-weighted (n*p
+)  99.1%
+[01:04:13] car_vgood                    rwcccd_bal        19.2s  errors: 0 | 2140/2144 jobs  99.8% | size-weighted (n*p
+)  99.2%
+[01:04:13] car_good                     rwcccd            19.3s  errors: 0 | 2140/2144 jobs  99.8% | size-weighted (n*p
+)  99.2%
+[01:04:14] car_vgood                    rwcccd            19.3s  errors: 0 | 2141/2144 jobs  99.9% | size-weighted (n*p
+)  99.2%
+[01:04:15] segmentationData             rwcccd_bal        20.5s  errors: 0 | 2142/2144 jobs  99.9% | size-weighted (n*p
+)  99.5%
+[01:04:15] segmentationData             rwcccd            20.8s  errors: 0 | 2143/2144 jobs 100.0% | size-weighted (n*p
+)  99.7%
+Total time: 0.36 mins
+car_good                         rwcccd      NA left: 0 | fallback points: 5184 | max change on valid points: 0
+car_good                         rwcccd_bal  NA left: 0 | fallback points: 5184 | max change on valid points: 0
+car_vgood                        rwcccd      NA left: 0 | fallback points: 5184 | max change on valid points: 0
+car_vgood                        rwcccd_bal  NA left: 0 | fallback points: 5184 | max change on valid points: 0
+cleveland_0_vs_4                 rwcccd_bal  NA left: 0 | fallback points: 35 | max change on valid points: 0
+flare_F                          rwcccd      NA left: 0 | fallback points: 212 | max change on valid points: 0
+khan2                            rwcccd      NA left: 0 | fallback points: 89 | max change on valid points: 0
+khan2                            rwcccd_bal  NA left: 0 | fallback points: 89 | max change on valid points: 0
+led7digit_0_2_4_5_6_7_8_9_vs_1   rwcccd      NA left: 0 | fallback points: 1329 | max change on valid points: 0
+poker_9_vs_7                     rwcccd_bal  NA left: 0 | fallback points: 146 | max change on valid points: 0
+segmentationData                 rwcccd      NA left: 0 | fallback points: 6057 | max change on valid points: 0
+segmentationData                 rwcccd_bal  NA left: 0 | fallback points: 6057 | max change on valid points: 0
+zoo_3                            rwcccd_bal  NA left: 0 | fallback points: 61 | max change on valid points: 0

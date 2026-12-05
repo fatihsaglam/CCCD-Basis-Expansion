@@ -17,7 +17,7 @@ library(parallel)
 for (f in list.files("R", pattern = "\\.R$", full.names = TRUE)) source(f)
 
 # ---- Parameters ---------------------------------------------------------------------
-mode        <- "pilot"                 # "pilot" or "full"
+mode        <- "full"                 # "pilot" or "full"
 seed        <- 2026
 k           <- 5                       # folds (reduced to the minority size when smaller)
 repeats     <- if (mode == "pilot") 1 else 3

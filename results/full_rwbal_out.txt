@@ -1,0 +1,67 @@
+starting worker pid=4180 on localhost:11733 at 23:43:37.337
+starting worker pid=30232 on localhost:11733 at 23:43:37.350
+starting worker pid=12964 on localhost:11733 at 23:43:37.358
+starting worker pid=59884 on localhost:11733 at 23:43:37.372
+starting worker pid=7080 on localhost:11733 at 23:43:37.382
+starting worker pid=56884 on localhost:11733 at 23:43:37.394
+starting worker pid=51908 on localhost:11733 at 23:43:37.397
+starting worker pid=9388 on localhost:11733 at 23:43:37.408
+starting worker pid=48352 on localhost:11733 at 23:43:37.421
+starting worker pid=33756 on localhost:11733 at 23:43:37.430
+starting worker pid=67708 on localhost:11733 at 23:43:37.444
+starting worker pid=4872 on localhost:11733 at 23:43:37.457
+starting worker pid=66692 on localhost:11733 at 23:43:37.468
+starting worker pid=63144 on localhost:11733 at 23:43:37.469
+starting worker pid=6632 on localhost:11733 at 23:43:37.482
+starting worker pid=66108 on localhost:11733 at 23:43:37.500
+starting worker pid=56468 on localhost:11733 at 23:43:37.500
+starting worker pid=8464 on localhost:11733 at 23:43:37.509
+starting worker pid=48100 on localhost:11733 at 23:43:37.521
+starting worker pid=41924 on localhost:11733 at 23:43:37.529
+starting worker pid=67360 on localhost:11733 at 23:43:37.530
+starting worker pid=58084 on localhost:11733 at 23:43:37.535
+starting worker pid=1108 on localhost:11733 at 23:43:37.547
+starting worker pid=61404 on localhost:11733 at 23:43:37.554
+starting worker pid=56404 on localhost:11733 at 23:43:37.565
+starting worker pid=40612 on localhost:11733 at 23:43:37.565
+starting worker pid=43172 on localhost:11733 at 23:43:37.576
+starting worker pid=40988 on localhost:11733 at 23:43:37.578
+starting worker pid=51044 on localhost:11733 at 23:43:37.584
+starting worker pid=58460 on localhost:11733 at 23:43:37.589
+starting worker pid=48992 on localhost:11733 at 23:43:37.595
+          method seconds   size n_errors
+2  cccd_hinge_rw  217.86  18.99        0
+14      rbf_mars  116.73  22.34        0
+15    rbf_mars_w  100.46  23.39        0
+3     cccd_rbf_p   78.00  24.17        0
+4   cccd_rbf_p_w   76.51  24.20        0
+1   cccd_hinge_p   63.62  25.81        0
+5    cccd_rbf_rw   60.67  15.18        0
+13      protonam   51.95    NaN        0
+8            kan   45.99    NaN        0
+17    rwcccd_bal   23.08 716.70        0
+16        rwcccd   12.59 575.67        0
+10     modernnca    9.37    NaN        0
+7          gmlvq    3.08   2.00        0
+12     polyclass    2.61   8.21        0
+9           mars    0.38  12.52        0
+6           glvq    0.26   2.00        0
+11         pcccd    0.23 129.32        0
+          method   AUC  BACC Gmean   MCC Brier
+10     modernnca 0.857 0.766 0.686 0.562 0.059
+11         pcccd 0.850 0.750 0.684 0.528 0.173
+4   cccd_rbf_p_w 0.849 0.775 0.717 0.546 0.073
+15    rbf_mars_w 0.849 0.781 0.748 0.510 0.087
+14      rbf_mars 0.848 0.741 0.652 0.497 0.067
+8            kan 0.846 0.761 0.710 0.530 0.082
+3     cccd_rbf_p 0.844 0.748 0.660 0.538 0.063
+12     polyclass 0.841 0.725 0.614 0.486 0.064
+1   cccd_hinge_p 0.836 0.731 0.629 0.520 0.065
+2  cccd_hinge_rw 0.825 0.723 0.596 0.458 0.066
+9           mars 0.821 0.734 0.647 0.496 0.065
+17    rwcccd_bal 0.810 0.740 0.692 0.353 0.203
+5    cccd_rbf_rw 0.808 0.685 0.504 0.399 0.068
+13      protonam 0.783 0.565 0.231 0.170 0.082
+16        rwcccd 0.782 0.677 0.503 0.397 0.125
+7          gmlvq 0.761 0.638 0.392 0.319 0.082
+6           glvq 0.640 0.518 0.061 0.052 0.110

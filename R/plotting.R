@@ -106,3 +106,50 @@ plot_contour_panels <- function(models, x, y, minority, grid_n = 200, show_balls
     ggplot2::theme_minimal(base_size = 12) +
     ggplot2::theme(legend.position = "bottom")
 }
+
+# Simulated 2-D sample for the cover-ball illustration of Section 3.2: majority N(0, 1.1^2 I),
+# minority = a separated (safe) cluster, a cluster inside the majority, and a few scattered cases.
+cover_toy_data <- function(seed = 20261206, n0 = 160) {
+  set.seed(seed)
+  x0 <- matrix(stats::rnorm(2 * n0, sd = 1.1), ncol = 2)
+  x1 <- rbind(cbind(stats::rnorm(20, 2.0, 0.35), stats::rnorm(20, 1.8, 0.35)),
+              cbind(stats::rnorm(14, -0.7, 0.45), stats::rnorm(14, -0.6, 0.45)),
+              cbind(stats::runif(6, -2, 2), stats::runif(6, -2, 2)))
+  x <- rbind(x0, x1); colnames(x) <- c("x1", "x2")
+  list(x = x, y = factor(c(rep("majority", n0), rep("minority", nrow(x1)))))
+}
+
+# Side-by-side P-CCCD and RW-CCCD cover balls of the minority class (rcccd defaults, raw inputs;
+# zero-radius balls dropped as in get_cccd_balls()). Crosses: centres; triangles: minority points.
+plot_cover_balls <- function(x, y, minority = "minority", xlim = NULL, ylim = NULL) {
+  bl <- list(pcccd = get_cccd_balls(x, y, "pcccd"), rwcccd = get_cccd_balls(x, y, "rwcccd"))
+  nb <- vapply(bl, function(b) sum(b$class == minority), integer(1))
+  lab <- c(pcccd = sprintf("Pure CCCD: %d balls", nb[["pcccd"]]),
+           rwcccd = sprintf("Random-walk CCCD: %d balls", nb[["rwcccd"]]))
+  lab <- factor(lab, levels = lab)
+  t <- seq(0, 2 * pi, length.out = 120)
+  circ <- do.call(rbind, lapply(names(bl), function(s) {
+    b <- bl[[s]]; m <- which(b$class == minority)
+    do.call(rbind, lapply(m, function(k) data.frame(id = paste(s, k),
+      x = b$centers[k, 1] + b$radii[k] * cos(t), y = b$centers[k, 2] + b$radii[k] * sin(t),
+      source = lab[[s]])))
+  }))
+  ctr <- do.call(rbind, lapply(names(bl), function(s) {
+    b <- bl[[s]]; m <- b$class == minority
+    data.frame(x = unname(b$centers[m, 1]), y = unname(b$centers[m, 2]), source = lab[[s]])
+  }))
+  pts <- do.call(rbind, lapply(lab, function(l)
+    data.frame(x = x[, 1], y = x[, 2], cls = as.character(y), source = l)))
+  ggplot2::ggplot() +
+    ggplot2::geom_polygon(data = circ, ggplot2::aes(x, y, group = id), fill = "#d7301f",
+                          alpha = 0.10, colour = "#d7301f", linewidth = 0.35) +
+    ggplot2::geom_point(data = pts[pts$cls != minority, ], ggplot2::aes(x, y), colour = "grey55", size = 0.8) +
+    ggplot2::geom_point(data = ctr, ggplot2::aes(x, y), shape = 3, size = 2.2, stroke = 0.6) +
+    ggplot2::geom_point(data = pts[pts$cls == minority, ], ggplot2::aes(x, y), colour = "#d7301f",
+                        shape = 17, size = 1.3) +
+    ggplot2::facet_wrap(~source) + ggplot2::coord_equal(xlim = xlim, ylim = ylim) +
+    ggplot2::labs(x = NULL, y = NULL) + ggplot2::theme_bw(base_size = 9) +
+    ggplot2::theme(panel.grid = ggplot2::element_blank(), axis.text = ggplot2::element_blank(),
+                   axis.ticks = ggplot2::element_blank(), strip.background = ggplot2::element_blank(),
+                   strip.text = ggplot2::element_text(size = 9))
+}

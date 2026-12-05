@@ -1,0 +1,35 @@
+Tasks: 4024 | done: 24 | to run: 4000 | cores: 31
+[20:02:28] 148/4024 tasks   3.7% | cost-weighted  65.4% | elapsed 0.01 h | ETA 0.29 h
+[20:02:55] 272/4024 tasks   6.8% | cost-weighted  66.5% | elapsed 0.02 h | ETA 0.25 h
+[20:03:25] 396/4024 tasks   9.8% | cost-weighted  67.6% | elapsed 0.03 h | ETA 0.24 h
+[20:03:51] 520/4024 tasks  12.9% | cost-weighted  68.7% | elapsed 0.03 h | ETA 0.23 h
+[20:04:19] 644/4024 tasks  16.0% | cost-weighted  69.8% | elapsed 0.04 h | ETA 0.22 h
+[20:04:48] 768/4024 tasks  19.1% | cost-weighted  70.9% | elapsed 0.05 h | ETA 0.21 h
+[20:05:15] 892/4024 tasks  22.2% | cost-weighted  72.0% | elapsed 0.06 h | ETA 0.20 h
+[20:05:42] 1016/4024 tasks  25.2% | cost-weighted  73.1% | elapsed 0.06 h | ETA 0.19 h
+[20:06:09] 1140/4024 tasks  28.3% | cost-weighted  74.2% | elapsed 0.07 h | ETA 0.18 h
+[20:06:38] 1264/4024 tasks  31.4% | cost-weighted  75.4% | elapsed 0.08 h | ETA 0.17 h
+[20:07:06] 1388/4024 tasks  34.5% | cost-weighted  76.5% | elapsed 0.09 h | ETA 0.17 h
+[20:07:34] 1512/4024 tasks  37.6% | cost-weighted  77.6% | elapsed 0.09 h | ETA 0.16 h
+[20:08:02] 1636/4024 tasks  40.7% | cost-weighted  78.7% | elapsed 0.10 h | ETA 0.15 h
+[20:08:29] 1760/4024 tasks  43.7% | cost-weighted  79.8% | elapsed 0.11 h | ETA 0.14 h
+[20:08:57] 1884/4024 tasks  46.8% | cost-weighted  80.9% | elapsed 0.12 h | ETA 0.14 h
+[20:09:26] 2008/4024 tasks  49.9% | cost-weighted  82.0% | elapsed 0.13 h | ETA 0.13 h
+[20:09:53] 2132/4024 tasks  53.0% | cost-weighted  83.1% | elapsed 0.13 h | ETA 0.12 h
+[20:10:27] 2256/4024 tasks  56.1% | cost-weighted  84.2% | elapsed 0.14 h | ETA 0.11 h
+[20:10:59] 2380/4024 tasks  59.1% | cost-weighted  85.3% | elapsed 0.15 h | ETA 0.11 h
+[20:11:29] 2504/4024 tasks  62.2% | cost-weighted  86.4% | elapsed 0.16 h | ETA 0.10 h
+[20:11:58] 2628/4024 tasks  65.3% | cost-weighted  87.5% | elapsed 0.17 h | ETA 0.09 h
+[20:12:28] 2752/4024 tasks  68.4% | cost-weighted  88.6% | elapsed 0.18 h | ETA 0.08 h
+[20:12:56] 2876/4024 tasks  71.5% | cost-weighted  89.8% | elapsed 0.18 h | ETA 0.07 h
+[20:13:26] 3000/4024 tasks  74.6% | cost-weighted  90.9% | elapsed 0.19 h | ETA 0.07 h
+[20:13:54] 3124/4024 tasks  77.6% | cost-weighted  92.0% | elapsed 0.20 h | ETA 0.06 h
+[20:14:22] 3248/4024 tasks  80.7% | cost-weighted  93.1% | elapsed 0.21 h | ETA 0.05 h
+[20:14:50] 3372/4024 tasks  83.8% | cost-weighted  94.2% | elapsed 0.22 h | ETA 0.04 h
+[20:15:20] 3496/4024 tasks  86.9% | cost-weighted  95.3% | elapsed 0.22 h | ETA 0.03 h
+[20:15:47] 3620/4024 tasks  90.0% | cost-weighted  96.4% | elapsed 0.23 h | ETA 0.03 h
+[20:16:15] 3744/4024 tasks  93.0% | cost-weighted  97.5% | elapsed 0.24 h | ETA 0.02 h
+[20:16:44] 3868/4024 tasks  96.1% | cost-weighted  98.6% | elapsed 0.25 h | ETA 0.01 h
+[20:17:10] 3992/4024 tasks  99.2% | cost-weighted  99.7% | elapsed 0.25 h | ETA 0.00 h
+[20:17:18] 4024/4024 tasks 100.0% | cost-weighted 100.0% | elapsed 0.26 h | ETA 0.00 h
+Total time: 0.26 hours

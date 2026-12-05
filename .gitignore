@@ -12,3 +12,18 @@ manuscript/*.synctex.gz
 python/repos/
 __pycache__/
 *.pyc
+
+# Private working files (not part of the public code release)
+CLAUDE.md
+NOTES.md
+.claude/
+Claude outputs/
+submissions/
+lean_proofs/CLAUDE.md
+lean_proofs/.lake/
+--location
+*.synctex.gz
+# Per-task intermediate files of the simulations (aggregated into results/inference_sim*/*_raw.csv)
+results/inference_sim/tasks/
+results/inference_sim2/tasks/
+results/full/predictions_nan_backup/

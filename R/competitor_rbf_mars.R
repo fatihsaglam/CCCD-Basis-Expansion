@@ -9,7 +9,9 @@
 # (sigma_c = nearest other centre distance x multiplier).
 
 fit_rbf_mars <- function(x, y, minority, n_centers = NULL, width_mult = c(0.5, 1, 2),
-                         max_terms = 40, d = 3, lambda = 1e-6, seed = 1) {
+                         max_terms = 40, d = 3, lambda = 1e-6, seed = 1,
+                         class_weight = c("none", "balanced")) {
+  class_weight <- match.arg(class_weight)
   dd <- check_xy(x, y, minority)
   st <- standardize_fit(dd$x)
   z <- standardize_apply(dd$x, st)
@@ -29,7 +31,7 @@ fit_rbf_mars <- function(x, y, minority, n_centers = NULL, width_mult = c(0.5, 1
     source  = "kmeans"
   )
   fit <- cccd_basis_fit(dd$x, dd$y, basis = "rbf", minority = minority, max_terms = max_terms,
-                        d = d, lambda = lambda, balls = balls)
+                        d = d, lambda = lambda, balls = balls, class_weight = class_weight)
   new_competitor("rbf_mars", fit = fit, n_centers = n_centers, width_mult = width_mult,
                  minority = minority, levels = levels(dd$y))
 }

@@ -4,7 +4,13 @@
 # ball_source: "rwcccd" or "pcccd"; basis: "rbf" or "hinge".
 cccd_basis_fit <- function(x, y, ball_source = c("rwcccd", "pcccd"), basis = c("rbf", "hinge"),
                            minority = NULL, max_terms = 40, d = 3, lambda = 1e-6,
-                           cccd_args = list(), balls = NULL) {
+                           cccd_args = list(), balls = NULL,
+                           class_weight = c("none", "balanced"), min_eff = 0) {
+  # min_eff: candidates whose information count sum_i psi_k(x_i)^2 on these data is below min_eff
+  # are not offered to the selection. 0 (default, benchmark) = no restriction. Used by the inference
+  # procedure on part A (uses x only): since se(beta_k) >= 2 / sqrt(sum psi_k^2) (manuscript
+  # Section 5.2), a term below the bound cannot reach the target power even in the best case.
+  class_weight <- match.arg(class_weight)
   ball_source <- match.arg(ball_source)
   basis <- match.arg(basis)
   y <- factor(y)
@@ -24,22 +30,25 @@ cccd_basis_fit <- function(x, y, ball_source = c("rwcccd", "pcccd"), basis = c("
     warning("No cover ball with positive radius: intercept-only model.", call. = FALSE)
 
   B <- build_basis(z, balls, basis)
-  fwd <- forward_select(B, y01, max_terms = max_terms, lambda = lambda)
-  bwd <- backward_prune(B, y01, fwd$selected, d = d, lambda = lambda)
+  wt <- class_weights(y01, class_weight)
+  excl <- if (min_eff > 0) colSums(B^2) < min_eff else NULL
+  fwd <- forward_select(B, y01, max_terms = max_terms, lambda = lambda, wt = wt, exclude = excl)
+  bwd <- backward_prune(B, y01, fwd$selected, d = d, lambda = lambda, wt = wt)
 
   model <- structure(list(
     ball_source = ball_source, basis = basis, minority = minority, levels = levels(y),
     standardization = st, balls = balls[c("centers", "radii", "class", "source")],
     n_candidates = ncol(B), forward_path = fwd$path, backward_path = bwd$path,
     backward_subsets = bwd$subsets,
-    settings = list(max_terms = max_terms, d = d, lambda = lambda)
+    n_excluded = sum(excl), settings = list(max_terms = max_terms, d = d, lambda = lambda,
+                                            class_weight = class_weight, min_eff = min_eff)
   ), class = "cccd_basis")
-  finalize_model(model, B, y01, bwd$selected)
+  finalize_model(model, B, y01, bwd$selected, wt)
 }
 
 # Final logistic fit on the chosen subset and the term table.
-finalize_model <- function(model, B, y01, sel) {
-  final <- fit_logistic_ridge(cbind(1, B[, sel, drop = FALSE]), y01, model$settings$lambda)
+finalize_model <- function(model, B, y01, sel, wt = NULL) {
+  final <- fit_logistic_ridge(cbind(1, B[, sel, drop = FALSE]), y01, model$settings$lambda, wt = wt)
   info <- attr(B, "info")
   terms <- data.frame(term = "(Intercept)", ball = NA_integer_, class = NA_character_,
                       kind = "intercept", radius = NA_real_, coef = final$coef[1])
@@ -64,7 +73,8 @@ cccd_basis_reselect <- function(model, x, y, d) {
   best <- which.min(bp$gcv)
   model$backward_path <- bp
   model$settings$d <- d
-  finalize_model(model, B, y01, model$backward_subsets[[best]])
+  cw <- if (is.null(model$settings$class_weight)) "none" else model$settings$class_weight
+  finalize_model(model, B, y01, model$backward_subsets[[best]], class_weights(y01, cw))
 }
 
 # Health checks for a fitted model: IRLS convergence, monotone forward deviance,

@@ -7,6 +7,30 @@ prediction_file <- function(out_dir, dataset, method) {
   file.path(out_dir, "predictions", sprintf("%s__%s.rds", dataset, method))
 }
 
+# Progress of the whole run: share of (data set, method) jobs whose prediction file exists, plain
+# and weighted by data set size n * p. The plan is written by run_experiment, so forked and PSOCK
+# workers read the same plan and see each other's finished files.
+progress_plan_file <- function(out_dir) file.path(out_dir, "progress_plan.rds")
+
+write_progress_plan <- function(sets, methods, out_dir) {
+  size <- vapply(sets, function(s) as.numeric(nrow(s$x)) * ncol(s$x), numeric(1))
+  plan <- expand.grid(method = methods, dataset = names(sets), stringsAsFactors = FALSE)
+  plan$weight <- size[plan$dataset]
+  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+  saveRDS(plan, progress_plan_file(out_dir))
+  invisible(plan)
+}
+
+progress_text <- function(out_dir) {
+  f <- progress_plan_file(out_dir)
+  if (!file.exists(f)) return("")
+  plan <- tryCatch(readRDS(f), error = function(e) NULL)
+  if (is.null(plan) || !nrow(plan)) return("")
+  done <- file.exists(prediction_file(out_dir, plan$dataset, plan$method))
+  sprintf("| %d/%d jobs %5.1f%% | size-weighted (n*p) %5.1f%%", sum(done), nrow(plan),
+          100 * mean(done), 100 * sum(plan$weight[done]) / sum(plan$weight))
+}
+
 # All repeats x folds of one method on one data set. Every method sees the same folds because the
 # folds depend only on the data set name and the global seed.
 run_dataset_method <- function(dataset, set, method, k, repeats, seed, out_dir, verbose = TRUE) {
@@ -32,8 +56,9 @@ run_dataset_method <- function(dataset, set, method, k, repeats, seed, out_dir, 
               session = list(time = Sys.time(), R = R.version.string, host = Sys.info()[["nodename"]]))
   dir.create(dirname(file), recursive = TRUE, showWarnings = FALSE)
   saveRDS(out, file, compress = "xz")
-  if (verbose) message(sprintf("[%s] %-28s %-14s %7.1fs  errors: %d", format(Sys.time(), "%H:%M:%S"),
-                               dataset, method, sum(log$seconds), sum(!is.na(log$error))))
+  if (verbose) message(sprintf("[%s] %-28s %-14s %7.1fs  errors: %d %s", format(Sys.time(), "%H:%M:%S"),
+                               dataset, method, sum(log$seconds), sum(!is.na(log$error)),
+                               progress_text(out_dir)))
   invisible(file)
 }
 
@@ -53,6 +78,8 @@ run_experiment <- function(sets, methods, k = 5, repeats = 3, seed = 2026, out_d
                            n_cores = 1, big_n = 5000, backend = c("auto", "fork", "psock")) {
   backend <- match.arg(backend)
   if (backend == "auto") backend <- if (.Platform$OS.type == "unix") "fork" else "psock"
+  write_progress_plan(sets, methods, out_dir)
+  message("Start ", progress_text(out_dir))
   r_methods <- setdiff(methods, python_methods)
   py_methods <- intersect(methods, python_methods)
   todo <- function(ds, ms) ms[!file.exists(vapply(ms, function(m) prediction_file(out_dir, ds, m), ""))]
@@ -97,18 +124,24 @@ run_experiment <- function(sets, methods, k = 5, repeats = 3, seed = 2026, out_d
 # run time, model size and error counts. Pooling over folds keeps the metrics defined when a test
 # fold holds only a few minority cases.
 summarize_predictions <- function(out_dir = "results") {
+  metric_names <- names(compute_metrics(c(0, 1, 0, 1), c(0.2, 0.7, 0.4, 0.9)))
   files <- list.files(file.path(out_dir, "predictions"), pattern = "\\.rds$", full.names = TRUE)
   rows <- lapply(files, function(f) {
     o <- readRDS(f)
-    do.call(rbind, lapply(seq_len(ncol(o$prob)), function(r) {
+    lapply(seq_len(ncol(o$prob)), function(r) {
       p <- o$prob[, r]
-      m <- if (anyNA(p)) rep(NA_real_, 11) else compute_metrics(o$y, p)
-      lg <- o$log[o$log$rep == r, ]
-      data.frame(dataset = o$dataset, method = o$method, rep = r, t(m), check.names = FALSE,
-                 seconds = sum(lg$seconds), size = mean(lg$size), n_errors = sum(!is.na(lg$error)))
-    }))
+      # A failed fit leaves NA predictions: all metrics of that repeat are then NA
+      m <- if (anyNA(p)) stats::setNames(rep(NA_real_, length(metric_names)), metric_names) else
+        compute_metrics(o$y, p)[metric_names]
+      lg <- o$log[o$log$rep == r, , drop = FALSE]
+      size <- if ("size" %in% names(lg)) suppressWarnings(mean(as.numeric(lg$size))) else NA_real_
+      err <- if ("error" %in% names(lg)) sum(!is.na(lg$error)) else 0
+      data.frame(dataset = o$dataset, method = o$method, rep = r, as.list(m),
+                 seconds = sum(as.numeric(lg$seconds)), size = size, n_errors = err,
+                 check.names = FALSE, stringsAsFactors = FALSE)
+    })
   })
-  do.call(rbind, rows)
+  do.call(rbind, unlist(rows, recursive = FALSE))
 }
 
 # Mean over repeats (one row per data set x method).
@@ -120,10 +153,16 @@ average_over_repeats <- function(per_rep) {
 # Errors logged during the run, one row per failed fit.
 collect_errors <- function(out_dir = "results") {
   files <- list.files(file.path(out_dir, "predictions"), pattern = "\\.rds$", full.names = TRUE)
-  do.call(rbind, lapply(files, function(f) {
-    o <- readRDS(f); e <- o$log[!is.na(o$log$error), ]
-    if (nrow(e)) cbind(dataset = o$dataset, method = o$method, e) else NULL
-  }))
+  out <- lapply(files, function(f) {
+    o <- readRDS(f)
+    if (!"error" %in% names(o$log)) return(NULL)
+    e <- o$log[!is.na(o$log$error), , drop = FALSE]
+    if (!nrow(e)) return(NULL)
+    data.frame(dataset = o$dataset, method = o$method, rep = e$rep, fold = e$fold,
+               seconds = as.numeric(e$seconds), error = as.character(e$error), stringsAsFactors = FALSE)
+  })
+  out <- out[!vapply(out, is.null, logical(1))]
+  if (length(out)) do.call(rbind, out) else NULL
 }
 
 # Pilot selection: data sets spread over the size range n * p, always including the largest n.
